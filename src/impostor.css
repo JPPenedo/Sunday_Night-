@@ -1,0 +1,54 @@
+/* Keep the same outer colors on every role, including when hints are off. */
+.spy-panel{--accent:#6934da;--deep:#492294;--text:#514866;--pale:#eee8ff;min-width:0}
+.spy-panel .stack{min-width:0;grid-template-columns:minmax(0,1fr)}
+.spy-panel :is(#stage,#netbody)[data-step=role] .role-card.secret{
+ position:relative;isolation:isolate;overflow:hidden;gap:10px;
+ min-height:212px;margin:4px 0 9px;padding:22px 18px;grid-template-columns:minmax(0,1fr);
+ background:linear-gradient(155deg,#6232cb,#48229d);color:white;box-shadow:0 5px 0 #37167e;
+}
+.spy-panel .role-card:before,.spy-panel .role-card:after{
+ content:'';position:absolute;width:22px;height:22px;top:28px;left:10%;background:#ffffff36;z-index:-1;
+ clip-path:polygon(50% 0,62% 37%,100% 50%,62% 62%,50% 100%,37% 62%,0 50%,37% 37%);
+}
+.spy-panel .role-card:after{width:15px;height:15px;left:auto;right:13%;top:45px}
+.role-label,.role-category,.private-clue span{font:900 1rem/1.3 Nunito,sans-serif;display:flex;align-items:center;justify-content:center;gap:7px}
+.role-value{font:630 clamp(1.88rem,7.5vw,2.45rem)/1.1 var(--title);text-wrap:balance}
+.role-category{color:#fff;background:#381779;border:1px solid #b598ff;padding:5px 14px;border-radius:18px}
+.private-clue{display:grid;gap:4px;margin-top:7px;padding:13px 12px 15px;width:100%;border-radius:16px;background:#fff4d9;color:#281b45}
+.private-clue span{color:#70400d;font-size:1rem}
+.private-clue strong{font:600 clamp(1.35rem,5vw,1.62rem)/1.23 var(--title);text-wrap:balance;overflow-wrap:anywhere}
+.spy-panel .secret small{color:inherit}
+.spy-panel .clue-setting{cursor:pointer;padding:11px 12px;border-radius:16px;border:2px solid #e7e3f4;background:white}
+.clue-setting span{display:flex;align-items:center;gap:8px;line-height:1.24}
+.clue-setting .ico{color:var(--deep)}
+.clue-setting:has(:checked){background:#f1ebff;border-color:#ac92ee;color:#401888}
+.spy-panel .clue-setting input:not(:checked){background:#827891}
+.spy-panel .clue-setting input{padding:0!important;margin:0}
+.spy-panel input::placeholder{color:#675d80;opacity:1}
+.spy-panel input:not([type=checkbox]):focus,.spy-panel select:focus{background-color:#fff;border-color:var(--accent)}
+.spy-panel .option.on{border-color:#6531c6;color:#401a87;background:#eee6ff}
+.spy-panel .option.on:before{content:'✓';font-size:1em;font-weight:900}
+.spy-panel .option:focus-visible:not(.on){background:white;color:#423758;box-shadow:0 3px var(--line)}
+.spy-panel #netbody select{font-size:1rem}
+.spy-panel .subtle{color:#574e70}
+.spy-panel .option,.spy-panel .field,.spy-panel input,.spy-panel select{
+ transition:background-color .18s,border-color .18s,color .18s,box-shadow .16s,transform .14s
+}
+@keyframes snStep{from{opacity:.35;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes snReveal{from{opacity:.4;transform:perspective(600px) rotateX(-8deg) scale(.98)}}
+@keyframes snHint{from{opacity:0;transform:translateY(5px)}}
+@keyframes snGlow{0%{transform:rotate(-12deg)}55%{transform:rotate(8deg) scale(1.18)}100%{transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.calm) .spy-panel #stage.pop{animation:none}
+ body:not(.calm) .spy-panel .step-in>:not(.secret,.badgeArt,.bigicon){animation:snStep .2s both}
+ body:not(.calm) .spy-panel .step-in>.btn{animation-delay:.045s}
+ body:not(.calm) .spy-panel .step-in .pill:not(:first-child){animation:snStep .2s .05s both}
+ body:not(.calm) .spy-panel :is(#stage,#netbody)[data-step=role] .role-card.secret{animation:snReveal .23s ease-out both}
+ body:not(.calm) .spy-panel .private-clue{animation:snHint .18s .09s both}
+ body:not(.calm) .spy-panel .clue-setting:has(:checked) .ico{animation:snGlow .28s ease-out}
+ body:not(.calm) .spy-panel button .ico{transition:transform .14s ease}
+ body:not(.calm) .spy-panel .btn:active{transform:translateY(3px) scale(.989)!important}
+}
+@media(prefers-reduced-motion:reduce){.spy-panel button:is(:hover,:active),.spy-panel button:active .ico{transform:none!important}}
+body.calm .spy-panel button:is(:hover,:active),body.calm .spy-panel button:active .ico{transform:none!important}
+@media(max-width:375px){.spy-panel .role-card.secret{padding:18px 12px}.spy-panel .clue-setting{padding:10px 8px}.clue-setting span{gap:5px}}
